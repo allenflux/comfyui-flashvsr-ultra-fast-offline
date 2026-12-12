@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-flashvsr-ultra-fast-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-FlashVSR_Ultra_Fast with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-flashvsr-ultra-fast-offline"
+Upstream = "https://github.com/lihaoyun6/ComfyUI-FlashVSR_Ultra_Fast.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-FlashVSR_Ultra_Fast (Offline)"
+Icon = ""
