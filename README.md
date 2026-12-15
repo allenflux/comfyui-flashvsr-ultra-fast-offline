@@ -1,42 +1,81 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="FlashVSR Ultra Fast · 逐帧提升视频分辨率并检查运动细节"></h1>
+# FlashVSR Ultra Fast
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 FlashVSR 提升视频帧的分辨率。先初始化推理管线，再把帧序列送入基础或高级处理节点，适合先截取短片段检查运动区域的细节。
+## 简介
 
-## 使用示例
+用 FlashVSR 提升视频帧的分辨率。
 
-![初始化超分管线 → 送入短片帧序列 → 执行视频超分 → 检查运动区域细节](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可选 `tiny`、`tiny-long` 和 `full` 推理模式
+- 分别控制 DiT 与 VAE 的分块处理
+- 支持 FlashVSR 和 FlashVSR v1.1 模型
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [FlashVSR Init Pipeline](#node-1) · `attention_mode`  
+  `sparse_sage_attention` · `block_sparse_attention`
+- [FlashVSR Init Pipeline](#node-1) · `mode`  
+  `tiny` · `tiny-long` · `full`
+- [FlashVSR Init Pipeline](#node-1) · `precision`  
+  `fp16` · `bf16`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 3 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>提升视频分辨率并检查细节</summary>
+
+相关节点　[FlashVSR Init Pipeline](#node-1) · [FlashVSR Ultra-Fast](#node-2)
+
+![提升视频分辨率并检查细节](docs-cn/art/workflow.svg)
+
+![FlashVSR Init Pipeline 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>对照原始帧与视频超分结果</summary>
+
+![对照原始帧与视频超分结果](img/preview.jpg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [FlashVSR Init Pipeline](#node-1)。
+
+初始化 FlashVSR 推理管线后，先截取包含快速运动的短片段进行超分。检查人物轮廓与纹理在连续帧中的变化，再处理整段视频。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-flashvsr-ultra-fast-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **FlashVSR Init Pipeline**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `FlashVSR Ultra-Fast`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [FlashVSR Init Pipeline](#node-1) | `FlashVSRInitPipe` | 7 / 0 | `PIPE` |
-| [FlashVSR Ultra-Fast](#node-2) | `FlashVSRNode` | 8 / 0 | `IMAGE` |
-| [FlashVSR Ultra-Fast (Advanced)](#node-3) | `FlashVSRNodeAdv` | 13 / 0 | `IMAGE` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### FlashVSR Init Pipeline
+<details>
+<summary>FlashVSR Init Pipeline</summary>
 
 工作流标识 `FlashVSRInitPipe`　·　菜单 `FlashVSR`
 
@@ -53,9 +92,12 @@ comfy node install comfyui-flashvsr-ultra-fast-offline@1.0.4 --mode local --no-d
 | 必填 | `precision` | `COMBO` | `fp16` / `bf16` |
 | 输出 1 | `pipe` | `PIPE` | — |
 
+</details>
+
 <a name="node-2"></a>
 
-### FlashVSR Ultra-Fast
+<details>
+<summary>FlashVSR Ultra-Fast</summary>
 
 工作流标识 `FlashVSRNode`　·　菜单 `FlashVSR`
 
@@ -73,9 +115,12 @@ comfy node install comfyui-flashvsr-ultra-fast-offline@1.0.4 --mode local --no-d
 | 必填 | `unload_dit` | `BOOLEAN` | 布尔值 |
 | 输出 1 | `image` | `IMAGE` | 图像批次 |
 
+</details>
+
 <a name="node-3"></a>
 
-### FlashVSR Ultra-Fast (Advanced)
+<details>
+<summary>FlashVSR Ultra-Fast (Advanced)</summary>
 
 工作流标识 `FlashVSRNodeAdv`　·　菜单 `FlashVSR`
 
@@ -98,13 +143,13 @@ comfy node install comfyui-flashvsr-ultra-fast-offline@1.0.4 --mode local --no-d
 | 必填 | `unload_dit` | `BOOLEAN` | 布尔值 |
 | 输出 1 | `image` | `IMAGE` | 图像批次 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
